@@ -1,26 +1,17 @@
 # Movie App
 
-A full-stack **Movie Search App** built with **React + Vite**, integrated with **TMDB API** for fetching movies, and **Appwrite** for tracking and displaying trending movies.  
-The app is fully responsive and supports dynamic search with debouncing for better performance.
+A responsive movie discovery app built with **React**, **TMDB API**, and **Appwrite**.  
+Users can dynamically search for movies, explore trending films, and view detailed information for each movie.
 
 ---
 
 ## Features
 
-- **Dynamic Search**  
-  Search movies in real-time using **TMDB Search API** (with debouncing to avoid unnecessary API calls).
-
-- **Trending Movies**  
-  Integrated with **Appwrite Database** to track the most searched movies and display them in a trending section.
-
-- **Movie List**  
-  Browse through a list of movies fetched from TMDB with popularity-based sorting.
-
-- **Responsive Design**  
-  Fully responsive UI that works seamlessly across devices (desktop, tablet, mobile).
-
-- **Loading & Error Handling**  
-  Separate handling for different requests (`movies` and `trending movies`) with spinners and error messages.
+- **Dynamic Search** – Search movies in real-time using the TMDB search API.
+- **Trending Section** – Displays the most searched movies using **Appwrite** backend.
+- **Responsive Design** – Fully responsive for mobile, tablet, and desktop.
+- **Movie Details Page** – Click on any movie to open a dedicated page with its details (overview, poster, release year, rating, etc.).
+- **Trending Slider** – On mobile and tablet, the trending section is now a **slider** for smoother navigation.
 
 ---
 
@@ -30,6 +21,8 @@ The app is fully responsive and supports dynamic search with debouncing for bett
 - **APIs:** [TMDB API](https://developer.themoviedb.org/)
 - **Backend / DB:** [Appwrite](https://appwrite.io/) (for storing trending movies)
 - **Utilities:** react-use (for `useDebounce` hook)
+- **SwiperJS** (For slider)
+- **TailwindCSS**
 
 ---
 

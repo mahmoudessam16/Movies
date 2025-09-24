@@ -4,11 +4,14 @@ import Search from "./components/Search";
 import Spinner from "./components/Spinner";
 import MoviesCard from "./components/MoviesCard";
 import { getTrendingMovies, updateSearchCount } from "./appwrite";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
+import { Link } from "react-router";
 
-const API_BASE_URL = "https://api.themoviedb.org/3";
-const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+export const API_BASE_URL = "https://api.themoviedb.org/3";
+export const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
-const API_OPTIONS = {
+export const API_OPTIONS = {
   method: "GET",
   headers: {
     Authorization: `Bearer ${API_KEY}`,
@@ -115,14 +118,33 @@ const App = () => {
             <p className="text-red-500">{errorMessageTrending}</p>
           ) : (
             trendingMovies.length > 0 && (
-              <ul>
+              <Swiper
+                modules={[Navigation, Pagination]}
+                spaceBetween={25}
+                slidesPerView={6}
+                breakpoints={{
+                  320: { slidesPerView: 2 }, // Mobile
+                  640: { slidesPerView: 4 }, // Small tablets
+                  1024: { slidesPerView: 6 }, // Desktop
+                }}
+                navigation
+                pagination={{ clickable: true }}
+              >
                 {trendingMovies.map((movie, index) => (
-                  <li key={movie.$id}>
-                    <p>{index + 1}</p>
-                    <img src={movie.poster_url} alt={movie.title} />
-                  </li>
+                  <SwiperSlide key={movie.$id}>
+                    <Link to={`/${movie.movie_id}`}>
+                      <li>
+                        <p className="mb-2">{index + 1}</p>
+                        <img
+                          src={movie.poster_url}
+                          alt={movie.title}
+                          className="rounded-lg shadow-md"
+                        />
+                      </li>
+                    </Link>
+                  </SwiperSlide>
                 ))}
-              </ul>
+              </Swiper>
             )
           )}
         </section>
